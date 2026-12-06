@@ -6,3 +6,5 @@ out
 next-env.d.ts
 .taste-skill
 shots
+.env*
+!.env.example
