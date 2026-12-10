@@ -8,8 +8,8 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const links = [
     ["How it works", "#process"],
-    ["Agents", "#agents"],
-    ["Demos", "#demos"],
+    ["Plans", "#plans"],
+    ["Guarantee", "#guarantee"],
     ["FAQ", "#faq"],
     ["Contact", "#contact"],
   ];
