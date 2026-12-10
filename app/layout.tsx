@@ -7,12 +7,12 @@ const display = Inter_Tight({ subsets: ["latin"], variable: "--font-display", we
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "RKV Consulting | AI agents for real estate investors",
+  title: "RKV Consulting | Qualified owner meetings for CRE brokers",
   description:
-    "RKV Consulting builds AI agents for real estate investors and investment companies, from a single agent to full systems across 1,000+ doors: seller leads, resident desk, rent follow-up, bookkeeping, investor updates and more.",
+    "RKV Consulting puts qualified property-owner meetings on commercial real estate brokers' calendars in Phoenix. If we don't hit the agreed number in 90 days, you get 100% of your retainer back.",
   openGraph: {
-    title: "RKV Consulting | AI agents for real estate investors",
-    description: "21 AI agents across acquisitions, operations, back office, capital and lending. You approve what matters.",
+    title: "More owner meetings. Guaranteed. | RKV Consulting",
+    description: "Qualified owner meetings for commercial real estate brokers, guaranteed in 90 days or 100% of your retainer back.",
     type: "website",
   },
   icons: { icon: "/icon.svg" },

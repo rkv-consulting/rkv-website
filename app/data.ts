@@ -79,24 +79,28 @@ export const CREW_NAMES = ["Leak", "Desk", "Ledger", "Rent", "Radar", "LP", "Com
 
 export const FAQ = [
   {
-    q: "Do I need new software?",
-    a: "No. The agents work inside the tools you already run, like your property management system, inbox, phone line, accounting and shared drive. Your team keeps working the way it does today.",
+    q: "Do you take a cut of my commission?",
+    a: "No. It's a flat monthly retainer, always. We never share in a commission.",
   },
   {
-    q: "Do I have to take all 21 agents?",
-    a: "No. Smaller teams often start with a single agent, usually Lead Leak Fix or the Resident Desk. Larger operators run full systems across 1,000+ doors. Every agent works alone or as part of the crew, so you can add more as you grow.",
+    q: "Who is contacting the owners?",
+    a: "Trained schedulers using scripts you approve, plus personalized email and LinkedIn. They only book the meeting. They never discuss price, value or terms. That conversation is yours.",
   },
   {
-    q: "Who checks the agents' work?",
-    a: "You set the rules. Anything that moves money, signs a document or goes to an investor waits for your approval. Everything else is logged, so you can see what was done and why.",
+    q: "How does the guarantee work?",
+    a: "We agree on your criteria and a meeting number up front. If we don't deliver that many qualified owner meetings in your first 90 days, we refund 100% of the retainer you paid. You approve the list and scripts, take the meetings we book and tell us how each one went. Full terms are in your agreement.",
   },
   {
-    q: "How long does it take to go live?",
-    a: "A single agent is usually live in one to two weeks. A full department takes three to six weeks, depending on how many systems it needs to connect to.",
+    q: "Will this hurt my reputation?",
+    a: "You approve every script before anything goes out. Outreach runs at a measured pace, opt-outs are honored immediately and do-not-call lists are respected.",
   },
   {
-    q: "Is my data safe?",
-    a: "Your data stays in your own accounts. Agents get the narrowest access they need, every action is logged, and you can switch any agent off at any time.",
+    q: "How fast does it start?",
+    a: "Your owner list and outreach go live within 14 days of kickoff.",
+  },
+  {
+    q: "What if an owner isn't ready yet?",
+    a: "On Market Owner and above, we keep following up with them for 12 months, so you're the first call when they are.",
   },
 ];
 
@@ -107,8 +111,8 @@ export const CONTACT = {
   // Booking page (Cal.com).
   calendly: "https://cal.com/rkvconsulting/audit",
   legalName: "RKV Consulting LLC",
-  address: "Business address coming soon",
+  address: "Phoenix, Arizona",
 };
 
 export const bookHref = () =>
-  CONTACT.calendly || `mailto:${CONTACT.email}?subject=${encodeURIComponent("Book a strategy call with RKV")}`;
+  CONTACT.calendly || `mailto:${CONTACT.email}?subject=${encodeURIComponent("Free owner list request")}`;
