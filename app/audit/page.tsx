@@ -5,9 +5,9 @@ import { CalEmbed } from "./CalEmbed";
 import styles from "./audit.module.css";
 
 export const metadata: Metadata = {
-  title: "Free 30-minute revenue audit | RKV Consulting",
+  title: "Free owner list for your submarket | RKV Consulting",
   description:
-    "More customers. No new hires. Book a free 30-minute revenue audit with RKV Consulting and see where your leads slip.",
+    "Get 10 owners in your submarket who are likely to sell or refinance in the next 24 months. Free, from RKV Consulting.",
 };
 
 export default function AuditPage() {
@@ -24,29 +24,29 @@ export default function AuditPage() {
 
       <main className={styles.main}>
         <section className={styles.hero}>
-          <h1>More customers. No new hires.</h1>
+          <h1>Get 10 owners in your submarket.</h1>
           <p className={styles.sub}>
-            Book a free 30-minute revenue audit. We map where your leads slip, put a number on it, and you keep the map
-            either way.
+            Pick a time and tell us your property type and submarket. We&apos;ll walk you through 10 owners likely to
+            sell or refinance in the next 24 months, and why each one made the list. It&apos;s yours to keep either way.
           </p>
 
           <ul className={styles.points}>
             <li>
-              <strong>Every lead answered in under 60 seconds</strong>
-              Calls, forms and texts get a fast reply, 24/7, and good ones get booked on your calendar.
+              <strong>Owners flagged from public records</strong>
+              Loans likely coming due, long holds, rising assessments and vacancies, matched to your criteria.
             </li>
             <li>
-              <strong>Old customers and old leads brought back</strong>
-              Follow-up that keeps going for months, so the ones who get ready call you.
+              <strong>A one-page brief on each owner</strong>
+              Property, purchase history and the signal that put them on the list.
             </li>
             <li>
-              <strong>Your team stays the same</strong>
-              You approve how it talks. Anything sensitive goes straight to a person on your team.
+              <strong>No pitch required</strong>
+              If you like the list, we&apos;ll show you how we turn owners like these into meetings, guaranteed.
             </li>
           </ul>
 
           <a className={`btn ${styles.cta}`} href="#book">
-            Pick a time for your free audit
+            Pick a time for your free owner list
           </a>
         </section>
 
