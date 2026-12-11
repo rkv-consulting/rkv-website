@@ -120,9 +120,9 @@ function Plans() {
             <BF as="article" className="card tier" key={x.k} size="389 × auto">
               <div className="card-top"><span className="mono">{x.k}</span><span className="mono">{x.who}</span></div>
               <h3>{x.t}</h3>
-              <p style={{ fontWeight: 600, color: "var(--ink)", margin: "0 0 8px" }}>{x.price}</p>
+              <p style={{ fontWeight: 600, color: "inherit", margin: "0 0 8px" }}>{x.price}</p>
               <p>{x.d}</p>
-              <p className="mono" style={{ marginTop: 14, color: "var(--ink)" }}>{x.g}</p>
+              <p className="mono" style={{ marginTop: 14, color: "inherit" }}>{x.g}</p>
             </BF>
           ))}
         </div>
