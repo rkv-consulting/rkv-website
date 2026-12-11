@@ -100,7 +100,7 @@ export const FAQ = [
   },
   {
     q: "What if an owner isn't ready yet?",
-    a: "On Market Owner and above, we keep following up with them for 12 months, so you're the first call when they are.",
+    a: "They stay on your Owner Map with their triggers and notes, so you know exactly when to call back.",
   },
 ];
 
