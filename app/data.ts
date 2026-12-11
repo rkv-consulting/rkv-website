@@ -80,7 +80,7 @@ export const CREW_NAMES = ["Leak", "Desk", "Ledger", "Rent", "Radar", "LP", "Com
 export const FAQ = [
   {
     q: "Do you take a cut of my commission?",
-    a: "No. It's a flat monthly retainer, always. We never share in a commission.",
+    a: "No. You pay a flat price per meeting, always. We never share in a commission.",
   },
   {
     q: "Who is contacting the owners?",
@@ -88,7 +88,7 @@ export const FAQ = [
   },
   {
     q: "How does the guarantee work?",
-    a: "We agree on your criteria and a meeting number up front. If we don't deliver that many qualified owner meetings in your first 90 days, we refund 100% of the retainer you paid. You approve the list and scripts, take the meetings we book and tell us how each one went. Full terms are in your agreement.",
+    a: "You buy a block of meetings and we agree on your criteria up front. Every meeting in the block we don't deliver by the deadline is refunded. No-shows don't count and get replaced. You approve the list and scripts, take the meetings we book and tell us how each one went. Full terms are in your agreement.",
   },
   {
     q: "Will this hurt my reputation?",
