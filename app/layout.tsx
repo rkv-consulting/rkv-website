@@ -9,10 +9,10 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weigh
 export const metadata: Metadata = {
   title: "RKV Consulting | Qualified owner meetings for CRE brokers",
   description:
-    "RKV Consulting puts qualified property-owner meetings on commercial real estate brokers' calendars in Phoenix. If we don't hit the agreed number in 90 days, you get 100% of your retainer back.",
+    "RKV Consulting puts qualified property-owner meetings on commercial real estate brokers' calendars in Phoenix. You pay per meeting, and any meeting we don't deliver is refunded.",
   openGraph: {
     title: "More owner meetings. Guaranteed. | RKV Consulting",
-    description: "Qualified owner meetings for commercial real estate brokers, guaranteed in 90 days or 100% of your retainer back.",
+    description: "Qualified owner meetings for commercial real estate brokers, pay per meeting, any meeting we miss refunded.",
     type: "website",
   },
   icons: { icon: "/icon.svg" },

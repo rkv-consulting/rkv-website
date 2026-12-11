@@ -29,7 +29,7 @@ function Process() {
     ["01", "/find", "We find the right owners", "County, ownership and loan records show which owners are likely to sell, refinance or lease in the next 24 months."],
     ["02", "/reach", "We reach them everywhere", "Personalized email, phone and LinkedIn at a measured pace. Our schedulers only book meetings. You run the conversation."],
     ["03", "/brief", "You show up prepared", "Every meeting lands on your calendar with a one-page brief: owner, property, purchase history, estimated loan and recent comps."],
-    ["04", "/report", "You see everything", "A weekly report of conversations, meetings booked, meetings held and progress toward your guarantee."],
+    ["04", "/report", "You see everything", "A weekly report of conversations, meetings booked, meetings held and progress on your block."],
   ];
   return (
     <section className="sec" id="process" aria-labelledby="process-title" style={{ paddingTop: 0 }}>
@@ -84,27 +84,27 @@ function Plans() {
   const tiers = [
     {
       k: "01",
-      t: "Owner Meetings",
-      price: "$3,500/mo",
+      t: "Starter",
+      price: "$9,500 · $950 per meeting",
       who: "Brokers and small teams",
-      d: "One property type in one submarket. Owner list with sell and refinance signals, email plus phone plus LinkedIn outreach, a brief before every meeting and a weekly report.",
-      g: "12 qualified meetings in 90 days, guaranteed",
+      d: "10 qualified owner meetings in your niche and submarket, delivered within 90 days. Owner Map, outreach by email, phone and LinkedIn, a one-page brief before every meeting and a weekly report.",
+      g: "Any meeting we miss is refunded",
     },
     {
       k: "02",
-      t: "Market Owner",
-      price: "Custom scope",
-      who: "Teams ready to scale",
-      d: "Everything in Owner Meetings across two property types or submarkets, plus direct mail, 12-month follow-up of owners who aren't ready yet and replies to every inquiry in under a minute.",
-      g: "Guarantee set in your scope",
+      t: "Growth",
+      price: "$21,250 · $850 per meeting",
+      who: "Brokers ready to scale",
+      d: "25 qualified owner meetings within 90 days. Everything in Starter, with exclusivity in your niche and submarket.",
+      g: "Any meeting we miss is refunded",
     },
     {
       k: "03",
-      t: "Brokerage Growth System",
-      price: "By application",
-      who: "Multi-broker teams",
-      d: "Your whole team, plus AI support for first-pass underwriting, valuation drafts and matching listings to buyers already in your database.",
-      g: "Guarantee set in your scope",
+      t: "Market Owner",
+      price: "$40,000 · $800 per meeting",
+      who: "Teams owning a market",
+      d: "50 qualified owner meetings within 120 days across your property types and submarkets. Everything in Growth.",
+      g: "Any meeting we miss is refunded",
     },
   ];
   return (
@@ -112,17 +112,17 @@ function Plans() {
       <div className="wrap">
         <div className="sec-head">
           <span className="mono tag">/plans</span>
-          <h2 id="plans-title" className="h2 display">Start with one market. Grow from there.</h2>
-          <p className="lede">Flat monthly retainer. No cut of your commission, ever. We&apos;re taking two founding clients, with setup waived.</p>
+          <h2 id="plans-title" className="h2 display">Pay per meeting. Nothing for the ones we miss.</h2>
+          <p className="lede">Prepaid meeting blocks. You keep your Owner Map. No-shows don&apos;t count and get replaced. No cut of your commission, ever. $1,500 kickoff, waived for our two founding clients.</p>
         </div>
         <div className="grid3">
           {tiers.map((x) => (
             <BF as="article" className="card tier" key={x.k} size="389 × auto">
               <div className="card-top"><span className="mono">{x.k}</span><span className="mono">{x.who}</span></div>
               <h3>{x.t}</h3>
-              <p style={{ fontWeight: 600, color: "var(--ink)", margin: "0 0 8px" }}>{x.price}</p>
+              <p style={{ fontWeight: 600, color: "inherit", margin: "0 0 8px" }}>{x.price}</p>
               <p>{x.d}</p>
-              <p className="mono" style={{ marginTop: 14, color: "var(--ink)" }}>{x.g}</p>
+              <p className="mono" style={{ marginTop: 14, color: "inherit" }}>{x.g}</p>
             </BF>
           ))}
         </div>
@@ -138,8 +138,8 @@ function Guarantee() {
         <BF className="featured" size="1200 × auto">
           <span className="mono" style={{ color: "#575757" }}>/guarantee</span>
           <blockquote id="guarantee-title">
-            &ldquo;If we don&apos;t put the agreed number of qualified owner meetings on your calendar in your first 90 days,
-            we refund 100% of the retainer you paid.&rdquo;
+            &ldquo;Every meeting in your block that we don&apos;t deliver by the deadline gets refunded.
+            You only pay for owner meetings that actually happen.&rdquo;
           </blockquote>
           <p className="lede" style={{ maxWidth: 820 }}>
             We guarantee meetings, the part we control. Winning the listing is yours. You approve the target list and
@@ -219,7 +219,7 @@ function Footer() {
         <div className="foot-main">
           <div>
             <a href="#top" className="logo"><LogoMark /><span>RKV <small>Consulting</small></span></a>
-            <p>Qualified owner meetings for commercial real estate brokers. Guaranteed in 90 days, or 100% of your retainer back.</p>
+            <p>Qualified owner meetings for commercial real estate brokers. Pay per meeting. Any meeting we miss is refunded.</p>
           </div>
           <div>
             <h5>PROPERTY TYPES</h5>

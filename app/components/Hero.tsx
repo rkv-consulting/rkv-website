@@ -19,8 +19,8 @@ export function Hero() {
           <span className="ln">Guaranteed.</span>
         </h1>
         <p className="sub">
-          We put qualified property-owner meetings on your calendar. If we don&apos;t hit the agreed number in your
-          first 90 days, you get 100% of your retainer back.
+          We put qualified property-owner meetings on your calendar. You pay per meeting, and any meeting we don&apos;t
+          deliver is refunded.
         </p>
         <div className="hero-ctas">
           <a className="btn btn-primary btn-xl" href={bookHref()} target="_blank" rel="noopener noreferrer">
