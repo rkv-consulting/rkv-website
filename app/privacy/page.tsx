@@ -8,7 +8,7 @@ export default function Privacy() {
     <LegalShell title="Privacy policy" updated="November 23, 2026">
       <p>This policy explains what information RKV Consulting LLC (&ldquo;RKV&rdquo;, &ldquo;we&rdquo;) collects through this website and how we use it.</p>
       <h2>What we collect</h2>
-      <p>When you contact us or book a call, we collect the details you give us, such as your name, company, email, phone number, portfolio size and your message. Like most websites, our hosting provider may also log basic technical data such as your browser type and pages visited.</p>
+      <p>When you contact us or book a call, we collect the details you give us, such as your name, company, email, phone number, property type, submarket and your message. Like most websites, our hosting provider may also log basic technical data such as your browser type and pages visited.</p>
       <h2>How we use it</h2>
       <p>We use your information to reply to you, schedule calls, and send information you asked for. We do not sell your personal information.</p>
       <h2>Client data</h2>

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { CONTACT } from "../data";
 
-const SIZES = ["Just getting started", "1 to 50 doors", "50 to 250 doors", "250 to 1,000 doors", "1,000+ doors", "Lender or fund"];
+const SIZES = ["Small multifamily", "Industrial or flex", "Retail", "Medical office", "Other / mixed"];
 
 /** Until a form backend is connected, the form opens the visitor's email app with everything filled in. */
 export function ContactForm() {
@@ -16,7 +16,7 @@ export function ContactForm() {
       `Company: ${get("company")}`,
       `Email: ${get("email")}`,
       `Phone: ${get("phone")}`,
-      `Portfolio: ${get("size")}`,
+      `Property type: ${get("size")}`,
       "",
       get("message"),
     ].join("\n");
@@ -33,13 +33,13 @@ export function ContactForm() {
         <label><span>Email</span><input name="email" type="email" required autoComplete="email" /></label>
         <label><span>Phone</span><input name="phone" type="tel" autoComplete="tel" /></label>
       </div>
-      <label><span>Portfolio size</span>
+      <label><span>Property type you list</span>
         <select name="size" defaultValue="">
           <option value="" disabled>Choose one</option>
           {SIZES.map((s) => <option key={s}>{s}</option>)}
         </select>
       </label>
-      <label><span>What should the agents take off your plate?</span><textarea name="message" rows={4} /></label>
+      <label><span>Which submarket should we look at?</span><textarea name="message" rows={4} /></label>
       <button className="btn btn-primary" type="submit">Send message</button>
       <p className="mono cf-note" aria-live="polite">{sent ? "Your email app should open with the message ready to send." : "We reply within one business day."}</p>
     </form>
