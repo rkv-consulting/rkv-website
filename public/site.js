@@ -38,119 +38,86 @@ motionSetting();
 reduced.addEventListener('change',motionSetting);
 pause.onclick=()=>pauseScene(!$('.hero').classList.contains('paused'));
 const timeline=$('#events');
-const paths=[
- timeline.innerHTML,
- `<div><h3>Read the reply</h3><p>“Can you finish the installation before we open on Monday?”</p></div>
- <div><h3>Stop the reminder</h3><p>The customer already replied. The system cancels the scheduled follow-up.</p></div>
- <div><h3>Check availability</h3><p>The project lead gets a task to confirm crew availability before promising a date.</p></div>`,
- `<div><h3>Verify approval</h3><p>Sam accepted the estimate in the quoting system.</p></div>
- <div><h3>Close the follow-up</h3><p>The system cancels reminders and marks the quote as won in the sales pipeline.</p></div>
- <div><h3>Prepare the job</h3><p>The scheduler receives a draft work order with the approved scope and customer details.</p></div>`
-];
-
 const examples=[
- {
-  title:'Lead response',caption:'New inquiry',prompt:'Choose what the customer sent.',
-  intro:'A request for an estimate lands in the inbox after closing. The system checks the address and scope of work before offering an appointment.',
-  options:['Complete request','Missing details','Existing client'],
+ {title:'Ecommerce',caption:'Reusable water bottle',measure:'We’d watch for clicks to the product page and orders.',
+  intro:'One product, three ways in. Here’s how we might open a video for a water bottle that doesn’t leak.',
   paths:[
-   [['Read the inquiry','A store manager needs a site visit for a new sign at a downtown location.'],['Check coverage','The address is in range. Two technicians have openings this week.'],['Offer a visit','The customer gets a choice of times. The system checks availability again when they book.']],
-   [['Identify the gap','The request mentions a new sign but leaves out the store address.'],['Ask one question','“Which store address should we use for the site visit?”'],['Hold scheduling','The system waits for the address before checking coverage or offering times.']],
-   [['Match the account','The email matches an existing account with an active installation.'],['Check for overlap','The request mentions a new sign at the same location.'],['Ask the account owner','The owner checks whether the request changes the current job before opening another one.']]
-  ]
- },
- {title:'Quote follow-up',caption:'Service estimate',prompt:$('#prompt').textContent,intro:$('.context p').textContent,options:['No reply','Has a question','Approved'],paths},
- {
-  title:'Scheduling',caption:'Approved installation',prompt:'Choose a scheduling condition.',
-  intro:'A customer accepts a quote for a Friday installation. The system checks crew availability, parts, and access to the site.',
-  options:['Crew available','Parts delayed','Site closed'],
+   [['Hook','“Your gym bag is wet again, isn’t it?”'],['Middle','An AI creator pulls out a soaked towel, then turns our bottle upside down over a laptop.'],['Ending','“Link’s below. Your bag will thank you.”']],
+   [['Hook','A full bottle is dropped down a flight of stairs. No words.'],['Middle','Close-up of the lid. One click opens it, one click seals it.'],['Ending','“Comment BOTTLE and we’ll send you the link.”']],
+   [['Hook','“Things I stopped packing this month.”'],['Middle','Faceless shot of a bag being packed. Plastic bags and spare towels go back in the drawer.'],['Ending','“One bottle. See the colors.”']]
+  ]},
+ {title:'Apps and startups',caption:'Photo cleanup app',measure:'We’d watch for sign-ups and first use of the feature.',
+  intro:'Nobody shares a feature list. We take one thing your app does and make people want to see it work.',
   paths:[
-   [['Check the job','The accepted quote calls for a two-person crew and a lift.'],['Match resources','A qualified crew, a lift, and the installation kit are available on Friday.'],['Prepare the work order','The scheduler reviews the assigned crew and appointment before confirming with the customer.']],
-   [['Check inventory','One mounting bracket is due on Monday.'],['Hold the booking','The crew stays available for other jobs while dispatch checks the delivery date.'],['Offer a new date','Dispatch reviews Tuesday’s opening and can offer it once the bracket arrives.']],
-   [['Check access','The building manager says the loading area will be closed on Friday.'],['Flag the conflict','The system pauses the Friday confirmation and alerts the scheduler.'],['Confirm access','The scheduler asks for the next available access window before assigning the crew.']]
-  ]
- }
+   [['Hook','“There’s a stranger in the best photo from your trip.”'],['Middle','A cartoon tourist keeps wandering into every picture until someone taps Remove.'],['Ending','“Try it on one photo.”']],
+   [['Hook','A finger circles the stranger. Gone.'],['Middle','Real screen recording, one tap at a time, with a sound on every step.'],['Ending','“That was the whole thing. Try yours.”']],
+   [['Hook','“Post the photo. Not the crowd.”'],['Middle','An AI creator holds up the phone and swipes between the first photo and the finished one.'],['Ending','“Free to try. Link in bio.”']]
+  ]},
+ {title:'Streamers and film',caption:'Four-hour live stream',measure:'We’d watch for full views, shares and new followers.',
+  intro:'Hours of footage already exist. We find the moments people would send to a friend.',
+  paths:[
+   [['Hook','“He had one job.”'],['Middle','Ten seconds of setup, then the mistake chat still won’t let go.'],['Ending','Cut on the reaction so it loops straight back to the start.']],
+   [['Hook','The best moment plays first, with no introduction.'],['Middle','Big captions, a tight crop on the face and the action underneath.'],['Ending','“Live tonight.” with the channel name.']],
+   [['Hook','“Watch chat change its mind.”'],['Middle','Early doubts on screen, then the win.'],['Ending','“Follow for part two.”']]
+  ]}
 ];
 const choices=all('.choices button'),switches=all('.switcher button');
-let active=1;
+let active=0;
 function selectCase(i){
- const steps=examples[active].paths[i];
  choices.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
- timeline.innerHTML=typeof steps==='string'?steps:steps.map(([title,body])=>'<div><h3>'+title+'</h3><p>'+body+'</p></div>').join('');
+ timeline.innerHTML=examples[active].paths[i].map(([title,body])=>'<div><h3>'+title+'</h3><p>'+body+'</p></div>').join('');
 }
 function selectExample(i){
  active=i;
  const example=examples[i];
- $('#measure').textContent=['Track response time and appointments booked.','Track quote acceptance and time to decision.','Track scheduling errors and admin time per job.'][i];
+ $('#measure').textContent=example.measure;
  switches.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
  $('.context h2').textContent=example.title;
  $('.context p').textContent=example.intro;
- $('#prompt').textContent=example.prompt;
  $('.caption span').textContent=example.caption;
- choices.forEach((b,n)=>b.textContent=example.options[n]);
  selectCase(0);
 }
 switches.forEach((b,n)=>b.onclick=()=>selectExample(n));
-
 choices.forEach((b,n)=>b.onclick=()=>selectCase(n));
+selectExample(0);
 
-
-const jobs=all('.jobs button'),samples=all('.sample');
-const learn=$('.try');
-let shown=1;
+const jobs=all('.jobs button'),samples=all('.sample'),clips=samples.map(p=>p.querySelector('video'));
+let shown=0,near=false;
+const still=()=>reduced.matches||document.body.classList.contains('stopped');
+function playShown(){
+ clips.forEach((v,i)=>{if(i===shown&&near&&!still())v.play().catch(()=>{});else v.pause()});
+}
 jobs.forEach((button,i)=>button.onclick=()=>{
  shown=i;
  jobs.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
  samples.forEach((panel,n)=>panel.hidden=i!==n);
- learn.textContent=['Try the inquiry workflow','Try the quote workflow','Try the scheduling workflow'][i];
+ playShown();
  if(matchMedia('(max-width: 980px)').matches)$('#preview').scrollIntoView({block:'nearest'});
 });
-learn.onclick=()=>selectExample(shown);
-$('.pitch a').onclick=()=>selectExample(1);
-const estimates=all('.queue button');
-const drafts=[
- ['Sam',$('#draft').textContent],
- ['Alex','Have the entrance dimensions changed since we quoted the sign? I can update the scope if you send the new measurements.'],
- ['Jo','Does the revised price for the sign fit your budget? I can walk you through the changes to the estimate.']
-];
-estimates.forEach((button,i)=>button.onclick=()=>{
- estimates.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
- $('#owner').textContent='Draft for '+drafts[i][0]+' to review';
- $('#draft').textContent=drafts[i][1];
-});
-let arrived=false;
-const facts=['#part','#decision','#dispatch','#delivery'].map($);
-const initial=facts.map(el=>el.textContent);
-$('#delivery').onclick=()=>{
- arrived=!arrived;
- const copy=arrived?['In stock','Ready for dispatch review','All four checks passed. The scheduler can now approve the Friday visit and confirm it with Maya.','Reset delivery']:initial;
- facts.forEach((el,i)=>el.textContent=copy[i]);
-};
-const estimate=$('#estimate');
-const fields=all('#estimate input');
-const formatter=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
-function duration(minutes){
- if(minutes>0&&minutes<.01)return 'Under 0.01 min';
- const units=minutes>0&&minutes<60?minutes:minutes/60;
- return formatter.format(units)+(minutes>0&&minutes<60?' min':formatter.format(units)==='1'?' hour':' hours');
-}
+new IntersectionObserver(([e])=>{near=e.isIntersecting;playShown()},{threshold:.2}).observe($('#preview'));
+document.addEventListener('motionchange',playShown);
+// Only one video with sound plays at a time.
+const ads=all('.ads video');
+for(const v of [...ads,...clips])v.addEventListener('play',()=>{if(ads.includes(v)||!v.muted)for(const o of [...ads,...clips])if(o!==v)o.pause()});
+
+const estimate=$('#estimate'),fields=all('#estimate input');
+const cash=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const plain=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
 function calculate(){
- const [count,now,then]=fields.map(input=>input.valueAsNumber);
+ const [count,price,hours]=fields.map(input=>input.valueAsNumber);
  const bad=fields.find(input=>!input.validity.valid);
  $('#bars').hidden=!!bad;
  const title=$('#gain strong'),sub=$('#gain span');
  if(bad){
   title.textContent='Check your inputs';
-  sub.textContent=bad===fields[0]?'Enter a whole number from 0 to 100,000.':'Enter between 0 and 1,440 minutes per quote.';
+  sub.textContent=['Enter a whole number from 0 to 10,000.','Enter a price from 0 to 100,000.','Enter from 0 to 100 hours.'][fields.indexOf(bad)];
   return;
  }
- const net=count*(now-then);
- title.textContent=duration(Math.abs(net));
- sub.textContent=net<0?'of extra staff time per week':net===0?'change in weekly staff time':'of staff time saved per week';
- for(const [key,minutes] of [['current',count*now],['pilot',count*then]]){
-  $('#'+key+'Time').textContent=duration(minutes);
-  $('#'+key+'Bar').style.width=minutes/Math.max(count*now,count*then,1e-9)*100+'%';
- }
+ title.textContent=cash.format(count*price*12);
+ sub.textContent='a year on single videos';
+ $('#fees').textContent=cash.format(count*price)+' a month';
+ const h=plain.format(count*hours);
+ $('#time').textContent=h+(h==='1'?' hour':' hours')+' a month';
 }
 estimate.oninput=calculate;
 estimate.onreset=()=>requestAnimationFrame(calculate);

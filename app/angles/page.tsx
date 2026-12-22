@@ -6,7 +6,7 @@ import styles from "./angles.module.css";
 
 const TITLE = "Get three video angles | RKV Consulting";
 const DESCRIPTION =
-  "We turn software features into short videos. Bring us one feature. RKV Consulting LLC sends three video angles: Problem, Demo, and Outcome.";
+  "Send us one product. RKV Consulting sends back three video angles: Problem, Demo and Outcome.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -26,17 +26,17 @@ const ANGLES = [
   {
     n: "01",
     title: "Problem",
-    body: "Open on the job the feature is meant to fix, in the buyer’s language, so the clip earns the next few seconds.",
+    body: "Open on something the viewer is tired of dealing with, in words they’d use themselves.",
   },
   {
     n: "02",
     title: "Demo",
-    body: "Show the feature doing the work on screen. One action, one result, no extra product tour.",
+    body: "Show the product doing its job. One action, one result.",
   },
   {
     n: "03",
     title: "Outcome",
-    body: "Close on what changes after the feature runs: the finished state a buyer can recognize.",
+    body: "Start with life after the problem is gone, then show how they got there.",
   },
 ];
 
@@ -44,17 +44,17 @@ const SERIES = [
   {
     k: "Flagship",
     name: "RKV Consulting",
-    body: "Premium marketing portfolio. Clean product films for launches, sales pages, and founder-led distribution.",
+    body: "AI creators, faceless videos and clipping, run as a monthly campaign.",
   },
   {
     k: "Series",
     name: "RKV Pixel",
-    body: "Pixelated animated stories. Short narrative clips that explain a feature without a talking head.",
+    body: "Pixel cartoons with original characters. Short stories that explain your product.",
   },
   {
     k: "Series",
     name: "RKV Builds",
-    body: "Coding and product demonstrations. Screen-led videos that show how the feature is built and used.",
+    body: "Product and app demos. We show how it works on the real screen.",
   },
 ];
 
@@ -84,18 +84,18 @@ export default function AnglesPage() {
               <span className={styles.pixels} aria-hidden="true">
                 <i /><i /><i /><i /><i /><i /><i /><i /><i />
               </span>
-              Faceless startup marketing studio
+              AI UGC, faceless videos and clipping
             </p>
-            <h1 id="angles-title">We turn software features into short videos. Bring us one feature.</h1>
+            <h1 id="angles-title">Send us one product. Get three video angles.</h1>
             <p className={styles.lede}>
-              Send one feature. We return three video angles you can shoot or we can produce across the RKV series.
+              Tell us what you want people to see. We’ll come back with three ways to open the video, and what we’d make for each.
             </p>
             <div className={styles.heroActions}>
               <a className={styles.primary} href="#brief">
                 Get three video angles
               </a>
               <a className={styles.ghost} href="#book">
-                Prefer a quick walkthrough?
+                Rather talk it through?
               </a>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function AnglesPage() {
             <p className={styles.kicker}>The three-angle output</p>
             <h2 id="output-title">Problem, Demo, Outcome.</h2>
             <p className={styles.sectionLede}>
-              Every brief comes back as three short-video angles for the same feature. You pick the one that fits the channel, or we recommend a series.
+              You get all three for the same product. Pick a favorite, or let us test them against each other.
             </p>
             <ol className={styles.angleGrid}>
               {ANGLES.map((angle) => (
@@ -123,7 +123,7 @@ export default function AnglesPage() {
         <section className={styles.section} aria-labelledby="series-title">
           <div className={styles.wrap}>
             <p className={styles.kicker}>Three recurring series</p>
-            <h2 id="series-title">One studio. Three ways to show the feature.</h2>
+            <h2 id="series-title">One team. Three ways to tell it.</h2>
             <p className={styles.sectionLede}>
               RKV Consulting, RKV Pixel, and RKV Builds are operated by {CONTACT.legalName}. Choose a series on the brief, or ask us to recommend one.
             </p>
@@ -142,10 +142,10 @@ export default function AnglesPage() {
         <section className={styles.section} id="brief" aria-labelledby="brief-title">
           <div className={`${styles.wrap} ${styles.briefLayout}`}>
             <div>
-              <p className={styles.kicker}>Feature brief</p>
-              <h2 id="brief-title">Bring us one feature.</h2>
+              <p className={styles.kicker}>Your product</p>
+              <h2 id="brief-title">Send us one product.</h2>
               <p className={styles.sectionLede}>
-                Tell us the product, the feature, and where to see it. We reply with three video angles. Keep confidential records out of the form.
+                Tell us what it is, what to focus on and where to see it. We’ll reply with three video angles. Please leave out anything confidential.
               </p>
             </div>
             <BriefForm />
@@ -154,14 +154,14 @@ export default function AnglesPage() {
 
         <section className={styles.section} id="book" aria-labelledby="book-title">
           <div className={styles.wrap}>
-            <p className={styles.kicker}>Walkthrough</p>
-            <h2 id="book-title">Prefer a quick walkthrough? Book a workflow consultation.</h2>
+            <p className={styles.kicker}>Call</p>
+            <h2 id="book-title">Rather talk it through?</h2>
             <p className={styles.sectionLede}>
-              If you would rather talk through the feature live, pick a time. The same studio runs the call.
+              Pick a time and bring one product. We’ll talk about who you want to reach and what to make first.
             </p>
             <p className={styles.bookLink}>
               <a href="https://cal.com/rkvconsulting/workflow" target="_blank" rel="noopener noreferrer">
-                Open the workflow consultation on Cal.com
+                Book a call on Cal.com
               </a>
             </p>
             <div className={styles.cal}>
@@ -174,7 +174,7 @@ export default function AnglesPage() {
       <footer className={styles.footer}>
         <div className={styles.wrap}>
           <p>
-            {CONTACT.legalName} · Faceless startup marketing studio
+            {CONTACT.legalName} · AI UGC, faceless videos and clipping
             <br />
             <a href="mailto:leads@rkv-consulting.com">leads@rkv-consulting.com</a>
             {" · "}

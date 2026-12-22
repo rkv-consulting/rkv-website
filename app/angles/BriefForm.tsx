@@ -67,7 +67,7 @@ export function BriefForm() {
     const company = get("company");
     const body = [
       `Company / product: ${company}`,
-      `Feature to spotlight: ${get("feature")}`,
+      `Focus: ${get("feature")}`,
       `Product URL: ${get("url")}`,
       `Contact email: ${get("email")}`,
       `Preferred series: ${get("series") || "Recommend for me"}`,
@@ -76,7 +76,7 @@ export function BriefForm() {
       ...utmLines,
       `Landing page: ${window.location.href}`,
     ].join("\n");
-    const subject = `Three video angles: ${company || "feature brief"}`;
+    const subject = `Three video angles: ${company || "product brief"}`;
     window.location.href = `mailto:${LEADS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
@@ -93,13 +93,13 @@ export function BriefForm() {
       </label>
 
       <label>
-        <span>Feature to spotlight</span>
+        <span>What should the videos focus on?</span>
         <textarea
           name="feature"
           required
           rows={4}
           maxLength={400}
-          placeholder="One or two sentences on the feature and who it is for."
+          placeholder="One or two sentences on the product and who it’s for."
         />
       </label>
 

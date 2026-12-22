@@ -7,12 +7,11 @@ const display = Inter_Tight({ subsets: ["latin"], variable: "--font-display", we
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "500"], display: "swap" });
 
 export const metadata: Metadata = {
-  title: "RKV Consulting | Qualified owner meetings for CRE brokers",
-  description:
-    "RKV Consulting puts qualified property-owner meetings on commercial real estate brokers' calendars in Phoenix. You pay per meeting, and any meeting we don't deliver is refunded.",
+  title: "RKV Consulting | AI UGC, faceless videos and clipping",
+  description: "RKV Consulting runs your whole UGC campaign: AI creators, faceless videos, clips and cartoons, made, posted and tracked every month.",
   openGraph: {
-    title: "More owner meetings. Guaranteed. | RKV Consulting",
-    description: "Qualified owner meetings for commercial real estate brokers, pay per meeting, any meeting we miss refunded.",
+    title: "Stop buying videos one at a time | RKV Consulting",
+    description: "RKV Consulting runs your whole UGC campaign: AI creators, faceless videos, clips and cartoons, made, posted and tracked every month.",
     type: "website",
   },
   icons: { icon: "/icon.svg" },

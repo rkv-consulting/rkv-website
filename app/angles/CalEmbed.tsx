@@ -62,7 +62,7 @@ export function CalEmbed() {
       <div id="angles-cal-inline" style={{ width: "100%", minHeight: 640, overflow: "auto" }} />
       <noscript>
         <p style={{ padding: 16 }}>
-          <a href="https://cal.com/rkvconsulting/workflow">Book a workflow consultation on Cal.com</a>
+          <a href="https://cal.com/rkvconsulting/workflow">Book a call on Cal.com</a>
         </p>
       </noscript>
     </>
