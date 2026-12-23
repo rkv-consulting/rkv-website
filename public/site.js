@@ -100,6 +100,30 @@ document.addEventListener('motionchange',playShown);
 const ads=all('.ads video');
 for(const v of [...ads,...clips])v.addEventListener('play',()=>{if(ads.includes(v)||!v.muted)for(const o of [...ads,...clips])if(o!==v)o.pause()});
 
+// Fetch videos shortly before they come into view, so play starts at once.
+const light=navigator.connection?.saveData;
+function fetchAhead(videos,area){
+ const io=new IntersectionObserver(([e])=>{
+  if(!e.isIntersecting)return;
+  io.disconnect();
+  const next=i=>{
+   const v=videos[i];
+   if(!v)return;
+   let moved=false;
+   const go=()=>{if(!moved){moved=true;next(i+1)}};
+   if(v.readyState>=4)return go();
+   v.addEventListener('canplaythrough',go,{once:true});
+   v.addEventListener('error',go,{once:true});
+   setTimeout(go,6000);
+   if(v.preload!=='auto'){v.preload=light?'metadata':'auto';if(v.paused&&v.readyState===0)v.load()}
+  };
+  next(0);
+ },{rootMargin:'1200px 0px'});
+ io.observe(area);
+}
+fetchAhead(clips,$('#preview'));
+fetchAhead(ads,$('.ads'));
+
 const estimate=$('#estimate'),fields=all('#estimate input');
 const cash=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
 const plain=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});

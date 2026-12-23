@@ -2,6 +2,9 @@
 const nextConfig = {
   reactStrictMode: true,
   ...(process.env.STATIC_EXPORT ? { output: 'export', images: { unoptimized: true } } : {
+    async headers() {
+      return [{ source: '/ugc/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }] }];
+    },
     async redirects() {
       return [{ source: '/audit', destination: '/', permanent: false }];
     },
