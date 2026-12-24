@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./angles.module.css";
 
 const LEADS_EMAIL = "leads@rkv-consulting.com";
@@ -46,9 +46,10 @@ function persistUtms(utms: UtmMap) {
   }
 }
 
-/** Until a form backend is connected, the form opens the visitor's email app with the brief filled in. */
+/** Sends the brief to /api/brief. If that is not possible, it opens the visitor's email app with the brief filled in. */
 export function BriefForm() {
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState<"" | "sending" | "sent" | "mail">("");
+  const id = useRef("");
   const [utms, setUtms] = useState<UtmMap>({});
 
   useEffect(() => {
@@ -58,9 +59,11 @@ export function BriefForm() {
     setUtms(next);
   }, []);
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
+    if (state === "sending") return;
+    const form = e.currentTarget;
+    const d = new FormData(form);
     const get = (k: string) => String(d.get(k) || "").trim();
     const captured = Object.keys(utms).length > 0 ? utms : readUtmsFromSearch(window.location.search);
     const utmLines = UTM_KEYS.map((key) => `${key}: ${captured[key] || "(none)"}`);
@@ -77,12 +80,39 @@ export function BriefForm() {
       `Landing page: ${window.location.href}`,
     ].join("\n");
     const subject = `Three video angles: ${company || "product brief"}`;
+    // A retry of the same brief keeps its ID, so it cannot arrive twice.
+    id.current = id.current || crypto.randomUUID();
+    setState("sending");
+    let ok = false;
+    try {
+      const r = await fetch("/api/brief", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        signal: AbortSignal.timeout(12000),
+        body: JSON.stringify({
+          id: id.current, trap: get("website2"), company, feature: get("feature"), url: get("url"), email: get("email"),
+          series: get("series") || "Recommend for me", ...captured,
+        }),
+      });
+      ok = r.ok && (await r.json()).ok === true;
+    } catch {
+      /* falls back to email below */
+    }
+    if (ok) {
+      id.current = "";
+      form.reset();
+      setState("sent");
+      return;
+    }
+    setState("mail");
     window.location.href = `mailto:${LEADS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
   };
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate={false}>
+    <form className={styles.form} onSubmit={onSubmit} onInput={() => { id.current = ""; if (state === "sent" || state === "mail") setState(""); }} noValidate={false}>
+      <div hidden aria-hidden="true">
+        <input name="website2" tabIndex={-1} autoComplete="off" />
+      </div>
       {UTM_KEYS.map((key) => (
         <input key={key} type="hidden" name={key} value={utms[key] || ""} />
       ))}
@@ -126,18 +156,22 @@ export function BriefForm() {
         </select>
       </label>
 
-      <button className={styles.primary} type="submit">
-        Get three video angles
+      <button className={styles.primary} type="submit" aria-disabled={state === "sending"}>
+        {state === "sending" ? "Sending" : "Get three video angles"}
       </button>
       <p className={styles.formNote} aria-live="polite">
-        {sent
-          ? "Your email app should open with the brief ready to send."
-          : (
-            <>
-              Submitting opens your email app with the brief addressed to{" "}
-              <span className={styles.email}>{LEADS_EMAIL}</span>.
-            </>
-          )}
+        {state === "sent" ? (
+          "We have your brief. We’ll reply by email."
+        ) : state === "mail" ? (
+          <>
+            We couldn’t send it from here. Your email app should open with the brief ready to send to{" "}
+            <span className={styles.email}>{LEADS_EMAIL}</span>.
+          </>
+        ) : (
+          <>
+            We use your answers to prepare the angles and reply to you. <a href="/privacy">Privacy policy</a>
+          </>
+        )}
       </p>
       <noscript>
         <p className={styles.formNote}>
