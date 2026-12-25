@@ -8,7 +8,7 @@ type CalGlobal = ((...args: unknown[]) => void) & {
   q?: unknown[];
 };
 
-export function CalEmbed() {
+export function CalEmbed({ notes }: { notes?: string }) {
   useEffect(() => {
     const w = window as Window & { Cal?: CalGlobal };
 
@@ -51,11 +51,11 @@ export function CalEmbed() {
     Cal("init", "angles", { origin: "https://app.cal.com" });
     Cal.ns.angles("inline", {
       elementOrSelector: "#angles-cal-inline",
-      config: { layout: "month_view" },
+      config: { layout: "month_view", ...(notes ? { notes } : {}) },
       calLink: "rkvconsulting/workflow",
     });
     Cal.ns.angles("ui", { hideEventTypeDetails: false, layout: "month_view" });
-  }, []);
+  }, [notes]);
 
   return (
     <>
