@@ -32,7 +32,8 @@ export function BookFlow() {
         if (small) return;
         const d = new FormData(e.currentTarget);
         const get = (k: string) => String(d.get(k) || "").trim();
-        setNotes(`What I do: ${get("role")}\nWhat the company does: ${get("company")}\nMonthly ad spend: ${get("spend")}`);
+        const from = (new URLSearchParams(window.location.search).get("from") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 60);
+        setNotes(`What I do: ${get("role")}\nWhat the company does: ${get("company")}\nMonthly ad spend: ${get("spend")}${from ? `\nCame from: ${from}` : ""}`);
       }}
     >
       <label>
