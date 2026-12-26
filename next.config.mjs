@@ -10,7 +10,7 @@ const nextConfig = {
     },
     async rewrites() {
       return {
-        beforeFiles: [{ source: '/', destination: '/rkv-home.html' }, { source: '/connect', destination: '/connect.html' }],
+        beforeFiles: [{ source: '/', destination: '/rkv-home.html' }, { source: '/connect', destination: '/connect.html' }, { source: '/privacy', destination: '/privacy.html' }, { source: '/terms', destination: '/terms.html' }],
         afterFiles: [],
         fallback: []
       };

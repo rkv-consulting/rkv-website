@@ -9,7 +9,6 @@ menu.onclick=()=>toggleNav(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleNav(false);menu.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))toggleNav(false)});
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggleNav(false)});
-$('#privacy').onclick=()=>$('#privacyInfo').showModal();
 for(const b of all('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const dlg of all('dialog'))dlg.addEventListener('click',e=>{
  if(e.target!==dlg)return;
