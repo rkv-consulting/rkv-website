@@ -1,5 +1,7 @@
-// Product brief from /angles. It goes to RKV's inbox by email and to RKV's Instantly list, whichever are set up. One success is enough. Logs no personal details.
-// Settings at the host: RESEND_API_KEY (sending access only) for the email. INSTANTLY_API_KEY (scope leads:create only) and INSTANTLY_LIST_ID for the list, which never emails anybody.
+import { put } from "@vercel/blob";
+
+// Product brief from /angles. It is saved to RKV's private Blob store, where RKV OS picks it up, and to RKV's Instantly list if that is set up. One success is enough. Logs no personal details.
+// Settings at the host: the Blob store connected to this project (BLOB_READ_WRITE_TOKEN). INSTANTLY_API_KEY (scope leads:create only) and INSTANTLY_LIST_ID for the list, which never emails anybody.
 
 export const runtime = "nodejs";
 
@@ -33,8 +35,8 @@ function website(v: string) {
 }
 
 export async function POST(request: Request) {
-  const mail = process.env.RESEND_API_KEY, key = process.env.INSTANTLY_API_KEY, list = process.env.INSTANTLY_LIST_ID;
-  if (!mail && !(key && list)) return no(503, "not configured"); // the page then shows other ways to send it
+  const store = process.env.BLOB_READ_WRITE_TOKEN, key = process.env.INSTANTLY_API_KEY, list = process.env.INSTANTLY_LIST_ID;
+  if (!store && !(key && list)) return no(503, "not configured"); // the page then shows other ways to send it
   let from = "";
   try { from = new URL(request.headers.get("origin") || "").host; } catch { /* no origin */ }
   if (!from || from !== request.headers.get("host")) return no(403, "origin");
@@ -62,32 +64,36 @@ export async function POST(request: Request) {
 
   const tag = (t: unknown) => (typeof t === "string" && TAG.test(t) ? t : "unknown");
   const tags = Object.fromEntries(TAGS.map((k) => [k, tag(b[k])]));
-  const send = async (name: string, url: string, secret: string, body: object, more: Record<string, string> = {}) => {
+  const save = async () => {
     try {
-      const r = await fetch(url, {
+      // The form's own id is the file name, so a second press never makes a second lead.
+      await put(`leads/${b.id}.json`, JSON.stringify({ id: b.id, at: new Date().toISOString(), ...v, ...tags }), {
+        access: "private", token: store, contentType: "application/json", allowOverwrite: true, abortSignal: AbortSignal.timeout(8000),
+      });
+      return true;
+    } catch (e) {
+      console.error("brief: store failed", (e as Error).name);
+      return false;
+    }
+  };
+  const toList = async () => {
+    try {
+      const r = await fetch(process.env.BRIEF_TEST_URL || "https://api.instantly.ai/api/v2/leads", {
         method: "POST",
         signal: AbortSignal.timeout(8000),
-        headers: { authorization: `Bearer ${secret}`, "content-type": "application/json", ...more },
-        body: JSON.stringify(body),
+        headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
+        body: JSON.stringify({
+          list_id: list, email: v.email, company_name: v.company, website: v.url, lt_interest_status: 1,
+          custom_variables: { brief: v.feature, series: v.series, form_id: b.id, came_from: "website form", ...tags },
+        }),
       });
-      const out = r.ok ? await r.json() : null;
-      if (out?.id) return true;
-      console.error(`brief: ${name} answered`, r.status);
+      if (r.ok && (await r.json())?.id) return true;
+      console.error("brief: list answered", r.status);
     } catch (e) {
-      console.error(`brief: ${name} unreachable`, (e as Error).name);
+      console.error("brief: list unreachable", (e as Error).name);
     }
     return false;
   };
-  const sent = await Promise.all([
-    mail && send("email", process.env.BRIEF_TEST_MAIL_URL || "https://api.resend.com/emails", mail, {
-      from: "RKV website <briefs@mail.rkv-consulting.com>", to: ["leads@rkv-consulting.com"], reply_to: v.email,
-      subject: `New product brief: ${v.company}`,
-      text: [`Company: ${v.company}`, `Product page: ${v.url}`, `Contact: ${v.email}`, `Series: ${v.series}`, "", v.feature, "", ...TAGS.map((k) => `${k}: ${tags[k]}`), "", "Reply to this email to answer them."].join("\n"),
-    }, { "idempotency-key": b.id }),
-    key && list && send("list", process.env.BRIEF_TEST_URL || "https://api.instantly.ai/api/v2/leads", key, {
-      list_id: list, email: v.email, company_name: v.company, website: v.url, lt_interest_status: 1,
-      custom_variables: { brief: v.feature, series: v.series, form_id: b.id, came_from: "website form", ...tags },
-    }),
-  ]);
+  const sent = await Promise.all([store && save(), key && list && toList()]);
   return sent.some(Boolean) ? reply(200, { ok: true }) : no(502, "delivery");
 }
