@@ -8,7 +8,6 @@ export function LegalShell({ title, updated, children }: { title: string; update
       <main className="legal">
         <span className="mono">Last updated {updated}</span>
         <h1 className="display">{title}</h1>
-        <p className="note mono">Draft. This page will be reviewed before launch.</p>
         {children}
         <h2>Contact</h2>
         <p>{CONTACT.legalName} · {CONTACT.address} · <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> · <a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a></p>

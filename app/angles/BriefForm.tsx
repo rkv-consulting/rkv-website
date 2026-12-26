@@ -46,10 +46,12 @@ function persistUtms(utms: UtmMap) {
   }
 }
 
-/** Sends the brief to /api/brief. If that is not possible, it opens the visitor's email app with the brief filled in. */
+/** Sends the brief to /api/brief. If that is not possible, it says so and offers three other ways, with the brief kept. */
 export function BriefForm() {
   const [state, setState] = useState<"" | "sending" | "sent" | "mail">("");
   const id = useRef("");
+  const [draft, setDraft] = useState({ subject: "", body: "" });
+  const [copied, setCopied] = useState(false);
   const [utms, setUtms] = useState<UtmMap>({});
 
   useEffect(() => {
@@ -104,8 +106,9 @@ export function BriefForm() {
       setState("sent");
       return;
     }
+    setCopied(false);
+    setDraft({ subject, body });
     setState("mail");
-    window.location.href = `mailto:${LEADS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -164,8 +167,12 @@ export function BriefForm() {
           "We have your brief. We’ll reply by email."
         ) : state === "mail" ? (
           <>
-            We couldn’t send it from here. Your email app should open with the brief ready to send to{" "}
-            <span className={styles.email}>{LEADS_EMAIL}</span>.
+            <strong>Your brief has not been sent yet.</strong> Something went wrong on our side. What you wrote is still above. You can{" "}
+            <a href={`mailto:${LEADS_EMAIL}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`}>email it to us</a>,{" "}
+            <button type="button" className={styles.textButton} onClick={() => navigator.clipboard.writeText(draft.body).then(() => setCopied(true), () => {})}>
+              {copied ? "copied" : "copy it"}
+            </button>{" "}
+            and send it to <span className={styles.email}>{LEADS_EMAIL}</span>, or <a href="#book">book a call</a>.
           </>
         ) : (
           <>

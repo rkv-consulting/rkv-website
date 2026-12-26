@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Terms | RKV Consulting" };
 
 export default function Terms() {
   return (
-    <LegalShell title="Terms of use" updated="November 23, 2026">
+    <LegalShell title="Terms of use" updated="December 26, 2026">
       <p>These terms cover your use of this website, operated by RKV Consulting LLC (&ldquo;RKV&rdquo;). By using the site you agree to them.</p>
       <h2>The website</h2>
       <p>The content on this site describes our services and is for general information. Examples, figures and demos are illustrations, not promises of specific results.</p>

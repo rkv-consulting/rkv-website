@@ -302,3 +302,8 @@ dd{font-size:clamp(1rem,1.15vw,1.18rem);line-height:1.5;letter-spacing:-.016em;c
 #bars .compare b{font-weight:540}
 @media(max-width:980px){.ads{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}}
 @media(max-width:570px){.reel video{height:auto;width:min(100%,300px)}.reel .note{font-size:.85rem}}
+#reviews{background:white;border-top:1px solid var(--line)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,3vw,48px);margin-top:42px}
+.quotes figure{margin:0;border-top:1px solid var(--ink);padding-top:20px}
+.quotes blockquote{margin:0 0 20px;font-size:1.15rem;line-height:1.45}
+.quotes figcaption span{display:block;color:var(--quiet);font-size:.94rem}
