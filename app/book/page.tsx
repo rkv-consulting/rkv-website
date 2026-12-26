@@ -47,6 +47,8 @@ export default function BookPage() {
             {" · "}
             <a href="/privacy">Privacy policy</a>
             {" · "}
+            <a href="/terms">Terms</a>
+            {" · "}
             <a href="/">rkv-consulting.com</a>
           </p>
         </div>

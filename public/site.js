@@ -9,7 +9,6 @@ menu.onclick=()=>toggleNav(menu.getAttribute('aria-expanded')!=='true');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggleNav(false);menu.focus()}});
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))toggleNav(false)});
 document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggleNav(false)});
-$('#privacy').onclick=()=>$('#privacyInfo').showModal();
 for(const b of all('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 for(const dlg of all('dialog'))dlg.addEventListener('click',e=>{
  if(e.target!==dlg)return;
@@ -147,3 +146,15 @@ estimate.oninput=calculate;
 estimate.onreset=()=>requestAnimationFrame(calculate);
 estimate.onsubmit=e=>e.preventDefault();
 calculate();
+
+// Client reviews. The section stays hidden until reviews.json holds a real one, with the client's written permission.
+fetch('reviews.json').then(r=>r.ok?r.json():[]).then(list=>{
+ const good=(Array.isArray(list)?list:[]).filter(x=>x&&x.permission===true&&['words','name','role','company'].every(k=>typeof x[k]==='string'&&x[k].trim()));
+ for(const x of good){
+  const f=document.createElement('figure'),q=document.createElement('blockquote'),c=document.createElement('figcaption'),b=document.createElement('b'),s=document.createElement('span');
+  q.textContent=x.words;b.textContent=x.name;s.textContent=x.role+', '+x.company;c.append(b,s);
+  if(x.connection){const n=document.createElement('span');n.textContent=x.connection;c.append(n)}
+  f.append(q,c);$('#reviews .quotes').append(f);
+ }
+ if(good.length)$('#reviews').hidden=false;
+}).catch(()=>{});

@@ -352,3 +352,17 @@
     padding: 18px;
   }
 }
+
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.formNote a {
+  text-decoration: underline;
+}
